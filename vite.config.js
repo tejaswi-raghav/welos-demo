@@ -5,6 +5,7 @@ import { existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { headerHtml, footerHtml, headTags } from "./src/ui/chrome-html.js";
 import { INDIA_PAGES, indiaHeaderHtml, indiaFooterHtml, marketSwitch } from "./src/india/chrome-html.js";
+import { seoHeadTags, withStaticH1, withAltText, sitemapXml, robotsTxt } from "./src/ui/seo.js";
 
 // India pages get their own header and footer. The UAE product page gains only the market switch.
 function pageHeader(page) {
@@ -50,7 +51,20 @@ function welosChrome() {
     name: "welos-chrome",
     transformIndexHtml(html) {
       const page = html.match(/<html[^>]*data-page="([a-z]+)"/)?.[1] || "";
-      return html.replace("<!--head-->", headTags).replace("<!--header-->", pageHeader(page)).replace("<!--footer-->", INDIA_PAGES.includes(page) ? indiaFooterHtml() : footerHtml());
+      const out = html.replace("<!--head-->", headTags + seoHeadTags(page)).replace("<!--header-->", pageHeader(page)).replace("<!--footer-->", INDIA_PAGES.includes(page) ? indiaFooterHtml() : footerHtml());
+      return withAltText(withStaticH1(out, page));
+    },
+  };
+}
+
+// Emits robots.txt and sitemap.xml from src/ui/seo.js, so they always list the real pages.
+function welosSeoFiles() {
+  return {
+    name: "welos-seo-files",
+    apply: "build",
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "robots.txt", source: robotsTxt() });
+      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXml(new Date().toISOString().slice(0, 10)) });
     },
   };
 }
@@ -61,7 +75,7 @@ function commercialRewrite(req, _res, next) {
 }
 
 export default defineConfig({
-  plugins: [react(), vercelApi(), welosChrome(), {
+  plugins: [react(), vercelApi(), welosChrome(), welosSeoFiles(), {
     name: "welos-commercial-routes",
     configureServer(server) {
       server.middlewares.use(commercialRewrite);
@@ -80,6 +94,7 @@ export default defineConfig({
         explorer: resolve(__dirname, "explorer.html"),
         control: resolve(__dirname, "control.html"),
         product: resolve(__dirname, "product.html"),
+        rainwater: resolve(__dirname, "rainwater-harvesting.html"),
         india: resolve(__dirname, "india.html"),
         indiaCities: resolve(__dirname, "india-cities.html"),
         signin: resolve(__dirname, "signin.html"),
