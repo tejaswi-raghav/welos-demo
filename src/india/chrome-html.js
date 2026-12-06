@@ -14,7 +14,7 @@ export function indiaHeaderHtml(page) {
   const nav = NAV.map(([href, label, id], i) => `<a href="${href}"${id === page ? ' aria-current="page"' : ""}><i>0${i + 1}</i>${label}</a>`).join("");
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-head market-page" id="site-head">
-  <a class="brand" href="/" aria-label="WELOS home"><img class="wm-ink" src="/brand/welos-wordmark-ink.svg" alt="WELOS" width="164" height="15"><img class="wm-ivory" src="/brand/welos-wordmark-ivory.svg" alt="" width="164" height="15"></a>
+  <a class="brand" href="/" aria-label="WELOS home"><img class="wm-ink" src="/brand/welos-wordmark-ink.svg" alt="WELOS" width="164" height="15"><img class="wm-ivory" src="/brand/welos-wordmark-ivory.svg" alt="WELOS" width="164" height="15"></a>
   <nav class="nav" id="site-nav" aria-label="Primary">${nav}</nav>
   <div class="head-right">
     <button type="button" class="loc-chip" id="loc-chip" aria-label="Change city"><i aria-hidden="true"></i><span>Choose city</span></button>

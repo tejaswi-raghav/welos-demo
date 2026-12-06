@@ -121,7 +121,7 @@ function India() {
           <i className="stage-sun" aria-hidden="true" />
           <canvas ref={canvasRef} aria-label={chosen && product.panels ? `Conceptual 3D rooftop with ${r.modules} modules for ${s.kw} kilowatts in ${city.name}` : "Conceptual 3D rooftop"} />
           <div className="annos" ref={annoRef} aria-hidden="true">{annos.map((a) => <div key={a.id} data-id={a.id} className={`dimtag ${a.ghost ? "ghost" : ""}`}><i /><div><b className="t-num">{a.title}</b><span>{a.sub}</span></div></div>)}</div>
-          {stage === false && <div className="pd-nogl"><img src="/explore/ref-base.jpg" alt="" /></div>}
+          {stage === false && <div className="pd-nogl"><img src="/explore/ref-base.jpg" alt="WELOS rooftop system concept render" /></div>}
           <div className="pd-badges">
             <span className="mode-pill" data-mode="NORMAL"><i />Grid-tied · no battery</span>
             <span className="t-label">{chosen ? `${city.name} · ${utility?.name || "confirm utility"}` : "India · ₹"}</span>
